@@ -1,0 +1,411 @@
+/* ============ 图表容器 ============ */
+.chart {
+  width: 100%;
+  min-height: 200px;
+}
+
+.chart--sm {
+  height: 220px;
+}
+.chart--md {
+  height: 300px;
+}
+.chart--lg {
+  height: 380px;
+}
+.chart--xl {
+  height: 460px;
+}
+
+.chart-panel__body {
+  padding-top: 2px;
+}
+
+.chart-panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-faint);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.chart-panel__foot strong {
+  color: var(--text-dim);
+  font-weight: 500;
+  font-family: var(--font-mono);
+}
+
+/* ============ 环形图 + 图例 ============ */
+.donut-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 0.72fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.donut-wrap--bottom {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.donut-wrap .chart {
+  min-width: 0;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+.donut-legend__item {
+  display: grid;
+  grid-template-columns: 11px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.donut-legend__item:last-child {
+  border-bottom: none;
+}
+
+.donut-legend__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.donut-legend__value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.donut-legend__value em {
+  font-style: normal;
+  font-size: 9.5px;
+  color: var(--text-faint);
+  min-width: 34px;
+  text-align: right;
+}
+
+/* ============ 评级堆叠矩阵 ============ */
+.rating-matrix .chart {
+  height: 360px;
+}
+
+.rating-matrix__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rating-matrix__sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.rating-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 12px;
+}
+
+/* ============ 六维热力图 ============ */
+.heatmap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.heatmap__table {
+  width: 100%;
+  min-width: 760px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.heatmap__table thead th {
+  padding: 8px 10px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  background: #0c1218;
+  border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.heatmap__table thead th.is-numeric {
+  text-align: center;
+}
+
+.heatmap__table thead th.is-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.heatmap__table thead th.is-sortable:hover {
+  color: var(--accent);
+}
+
+.heatmap__row td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line-faint);
+  color: var(--text-dim);
+}
+
+.heatmap__row:hover td {
+  background: rgba(79, 195, 217, 0.05);
+}
+
+.heatmap__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.heatmap__name small {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-faint);
+}
+
+.heatmap__cell-wrap {
+  padding: 3px 4px;
+  text-align: center;
+}
+
+.heatmap__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  min-width: 68px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: #04080b;
+  font-weight: 600;
+  border: 1px solid rgba(0, 0, 0, 0.28);
+  cursor: default;
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease);
+}
+
+.heatmap__cell:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 1px var(--accent-strong), 0 0 14px var(--accent-glow);
+  z-index: 3;
+  position: relative;
+}
+
+.heatmap__cell--empty {
+  color: var(--text-faint);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--line);
+  font-weight: 400;
+}
+
+.heatmap__cell--wide {
+  min-width: 86px;
+}
+
+.heatmap__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 14px;
+}
+
+/* ============ 国家标记统计条 ============ */
+.country-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.country-list__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--line-faint);
+  color: var(--text-dim);
+  font-size: 12px;
+  transition: all var(--dur) var(--ease);
+}
+
+.country-list__item:hover,
+.country-list__item.is-active {
+  background: rgba(79, 195, 217, 0.07);
+  border-color: rgba(79, 195, 217, 0.28);
+  color: var(--text);
+}
+
+.country-list__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.country-list__count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.country-list__bar {
+  grid-column: 1 / -1;
+  margin-top: 5px;
+}
+
+/* ============ 样本量警示 ============ */
+.sample-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  color: #f0c07a;
+  border: 1px solid rgba(216, 151, 60, 0.35);
+  background: rgba(216, 151, 60, 0.08);
+}
+
+/* ============ 比较页头部 ============ */
+.compare-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.compare-pick {
+  position: relative;
+  padding: 14px 16px;
+  background: rgba(12, 18, 24, 0.72);
+  border: 1px solid var(--line);
+}
+
+.compare-pick--right {
+  text-align: right;
+}
+
+/* 地区卡可点击：跳转到干员数据库（按出身地筛选） */
+a.compare-pick {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+a.compare-pick:hover,
+a.compare-pick:focus-visible {
+  color: var(--text);
+  border-color: rgba(79, 195, 217, 0.55);
+  background: rgba(79, 195, 217, 0.08);
+  box-shadow: 0 12px 30px -24px rgba(79, 195, 217, 0.8);
+  outline: none;
+}
+
+.compare-pick__hint {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+a.compare-pick:hover .compare-pick__hint,
+a.compare-pick:focus-visible .compare-pick__hint {
+  color: var(--accent-strong);
+  opacity: 1;
+}
+
+.compare-pick__label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+
+.compare-pick__name {
+  font-size: 20px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.compare-pick__meta {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.compare-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+}
+
+.compare-selects {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .compare-head {
+    grid-template-columns: 1fr;
+  }
+  .compare-pick--right {
+    text-align: left;
+  }
+  .compare-vs {
+    padding: 4px 0;
+  }
+  .chart--lg,
+  .chart--xl {
+    height: 300px;
+  }
+  .rating-matrix .chart {
+    height: 300px;
+  }
+}

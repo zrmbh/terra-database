@@ -1,0 +1,83 @@
+/* ============ 设计令牌：PRTS 风格深色情报界面 ============ */
+:root {
+  /* 背景层次 */
+  --bg-void: #07090c;
+  --bg-deep: #0a0e13;
+  --bg-panel: #0e141b;
+  --bg-panel-2: #121a23;
+  --bg-raised: #17202b;
+  --bg-input: #0b1118;
+
+  /* 线条 */
+  --line: rgba(120, 168, 186, 0.16);
+  --line-strong: rgba(120, 190, 214, 0.32);
+  --line-faint: rgba(120, 168, 186, 0.08);
+
+  /* 文字 */
+  --text: #dfe8ee;
+  --text-dim: #9aa9b6;
+  --text-faint: #6b7a88;
+  --text-invert: #05080a;
+
+  /* 强调色 */
+  --accent: #4fc3d9;
+  --accent-strong: #8df0ff;
+  --accent-deep: #24708a;
+  --accent-glow: rgba(79, 195, 217, 0.35);
+  --warn: #d8973c;
+  --danger: #e0561f;
+  --ok: #4fbf9b;
+
+  /* 尺寸 */
+  --nav-h: 64px;
+  --radius: 2px;
+  --radius-lg: 4px;
+  --max-w: 1560px;
+  --gutter: clamp(16px, 3vw, 40px);
+
+  /* 字体 */
+  --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas,
+    "Liberation Mono", monospace;
+
+  /* 阴影与动效 */
+  --shadow-panel: 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 180ms;
+}
+
+/* 评级与职业配色（与 JS 配置保持同步的兜底值，实际使用 JS 内联颜色） */
+:root {
+  --rating-deficient: #55606e;
+  --rating-normal: #2c6f86;
+  --rating-standard: #3f97b3;
+  --rating-excellent: #4fc3d9;
+  --rating-outstanding: #8df0ff;
+  --rating-classified: #e0561f;
+}
+
+::selection {
+  background: rgba(79, 195, 217, 0.28);
+  color: #f2fbff;
+}
+
+/* 滚动条 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 190, 214, 0.28) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(120, 190, 214, 0.26);
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 190, 214, 0.42);
+}
