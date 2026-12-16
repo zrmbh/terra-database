@@ -1,0 +1,27 @@
+{
+  "name": "terra-database",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TERRA DATABASE — 泰拉世界干员与国家数据可视化平台",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/import-data.mjs && vite build",
+    "preview": "vite preview",
+    "data": "node scripts/import-data.mjs",
+    "inspect": "node scripts/inspect-xlsx.mjs",
+    "verify": "node scripts/verify-ssr.mjs",
+    "verify:ui": "node scripts/verify-ui.mjs"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2",
+    "xlsx": "^0.18.5"
+  }
+}
